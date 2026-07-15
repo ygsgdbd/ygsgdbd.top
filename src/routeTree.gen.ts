@@ -9,8 +9,38 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as V2barRouteImport } from './routes/v2bar'
+import { Route as TypeswitchRouteImport } from './routes/typeswitch'
+import { Route as ProductsRouteImport } from './routes/products'
+import { Route as ListenbarRouteImport } from './routes/listenbar'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 
+const V2barRoute = V2barRouteImport.update({
+  id: '/v2bar',
+  path: '/v2bar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TypeswitchRoute = TypeswitchRouteImport.update({
+  id: '/typeswitch',
+  path: '/typeswitch',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProductsRoute = ProductsRouteImport.update({
+  id: '/products',
+  path: '/products',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ListenbarRoute = ListenbarRouteImport.update({
+  id: '/listenbar',
+  path: '/listenbar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +49,91 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/listenbar': typeof ListenbarRoute
+  '/products': typeof ProductsRoute
+  '/typeswitch': typeof TypeswitchRoute
+  '/v2bar': typeof V2barRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/listenbar': typeof ListenbarRoute
+  '/products': typeof ProductsRoute
+  '/typeswitch': typeof TypeswitchRoute
+  '/v2bar': typeof V2barRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/listenbar': typeof ListenbarRoute
+  '/products': typeof ProductsRoute
+  '/typeswitch': typeof TypeswitchRoute
+  '/v2bar': typeof V2barRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/about' | '/listenbar' | '/products' | '/typeswitch' | '/v2bar'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/about' | '/listenbar' | '/products' | '/typeswitch' | '/v2bar'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/listenbar'
+    | '/products'
+    | '/typeswitch'
+    | '/v2bar'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  ListenbarRoute: typeof ListenbarRoute
+  ProductsRoute: typeof ProductsRoute
+  TypeswitchRoute: typeof TypeswitchRoute
+  V2barRoute: typeof V2barRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/v2bar': {
+      id: '/v2bar'
+      path: '/v2bar'
+      fullPath: '/v2bar'
+      preLoaderRoute: typeof V2barRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/typeswitch': {
+      id: '/typeswitch'
+      path: '/typeswitch'
+      fullPath: '/typeswitch'
+      preLoaderRoute: typeof TypeswitchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/products': {
+      id: '/products'
+      path: '/products'
+      fullPath: '/products'
+      preLoaderRoute: typeof ProductsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/listenbar': {
+      id: '/listenbar'
+      path: '/listenbar'
+      fullPath: '/listenbar'
+      preLoaderRoute: typeof ListenbarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,6 +146,11 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  ListenbarRoute: ListenbarRoute,
+  ProductsRoute: ProductsRoute,
+  TypeswitchRoute: TypeswitchRoute,
+  V2barRoute: V2barRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
