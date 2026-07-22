@@ -9,6 +9,7 @@ import {
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
 
 import { SiteFooter, SiteHeader } from "#/components/site-shell";
+import { THEME_INITIALIZER_SCRIPT } from "#/lib/theme";
 
 import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
 import appCss from "../styles.css?url";
@@ -19,14 +20,6 @@ interface RouterContext {
 
 export const Route = createRootRouteWithContext<RouterContext>()({
 	head: () => ({
-		meta: [
-			{ charSet: "utf-8" },
-			{
-				name: "viewport",
-				content: "width=device-width, initial-scale=1, viewport-fit=cover",
-			},
-			{ name: "theme-color", content: "#f7f7f5" },
-		],
 		links: [
 			{ rel: "stylesheet", href: appCss },
 			{ rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
@@ -39,8 +32,15 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 
 function RootDocument({ children }: { children: React.ReactNode }) {
 	return (
-		<html lang="zh-CN">
+		<html lang="zh-CN" suppressHydrationWarning>
 			<head>
+				<meta charSet="utf-8" />
+				<meta
+					name="viewport"
+					content="width=device-width, initial-scale=1, viewport-fit=cover"
+				/>
+				<meta name="theme-color" content="#f5f5f7" suppressHydrationWarning />
+				<script>{THEME_INITIALIZER_SCRIPT}</script>
 				<HeadContent />
 			</head>
 			<body>
@@ -69,8 +69,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 
 function NotFound() {
 	return (
-		<main className="document empty-document">
-			<p className="document-kicker">404</p>
+		<main className="empty-document">
+			<p className="eyebrow">404</p>
 			<h1>这个页面不存在</h1>
 			<p>地址可能已经改变，或者内容还没有发布。</p>
 			<Link className="button button-primary" to="/">
