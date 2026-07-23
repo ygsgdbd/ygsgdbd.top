@@ -4,6 +4,7 @@ import { ArrowRight, Download } from "lucide-react";
 import { getProductRoute, type Product } from "#/data/products";
 
 import { ProductScreenshot } from "./product-screenshot";
+import { ThemedImage } from "./themed-image";
 
 type ProductShowcaseProps = {
 	product: Product;
@@ -28,7 +29,14 @@ export function ProductShowcase({
 		>
 			<div className="product-showcase-copy">
 				<div className="product-identity">
-					<img src={product.iconUrl} alt="" width="72" height="72" />
+					<ThemedImage
+						src={product.iconUrl}
+						darkSrc={product.iconDarkUrl}
+						alt=""
+						width="72"
+						height="72"
+						pictureClassName="themed-icon"
+					/>
 					<div>
 						<p className="eyebrow">{product.category}</p>
 						<p className="product-platform">{product.platform}</p>

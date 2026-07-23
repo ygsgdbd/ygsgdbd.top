@@ -16,6 +16,7 @@ export type Product = {
 	releaseUrl?: string;
 	downloadUrl?: string;
 	iconUrl: string;
+	iconDarkUrl: string;
 	screenshotUrl?: string;
 	screenshotDarkUrl?: string;
 	screenshotWidth?: number;
@@ -47,6 +48,8 @@ export const featuredProducts: Product[] = [
 			"https://github.com/ygsgdbd/TypeSwitch/releases/latest/download/TypeSwitch-macOS-universal.zip",
 		iconUrl:
 			"https://raw.githubusercontent.com/ygsgdbd/TypeSwitch/main/Design/AppIcon/Previews/typeswitch-icon-default.png",
+		iconDarkUrl:
+			"https://raw.githubusercontent.com/ygsgdbd/TypeSwitch/main/Design/AppIcon/Previews/typeswitch-icon-dark.png",
 		screenshotUrl:
 			"https://raw.githubusercontent.com/ygsgdbd/TypeSwitch/main/Documentation/Screenshots/zh-Hans-light.png",
 		screenshotDarkUrl:
@@ -82,6 +85,8 @@ export const featuredProducts: Product[] = [
 			"https://github.com/ygsgdbd/ListenBar/releases/latest/download/ListenBar-macOS-universal.zip",
 		iconUrl:
 			"https://raw.githubusercontent.com/ygsgdbd/ListenBar/main/Design/AppIcon/Previews/listenbar-icon-default.png",
+		iconDarkUrl:
+			"https://raw.githubusercontent.com/ygsgdbd/ListenBar/main/Design/AppIcon/Previews/listenbar-icon-dark.png",
 		screenshotUrl:
 			"https://raw.githubusercontent.com/ygsgdbd/ListenBar/main/Documentation/Screenshots/zh-Hans-light.png",
 		screenshotDarkUrl:
@@ -117,6 +122,8 @@ export const featuredProducts: Product[] = [
 			"https://github.com/ygsgdbd/V2Bar/releases/latest/download/V2Bar.dmg",
 		iconUrl:
 			"https://raw.githubusercontent.com/ygsgdbd/V2Bar/main/Design/AppIcon/Previews/v2bar-icon-default.png",
+		iconDarkUrl:
+			"https://raw.githubusercontent.com/ygsgdbd/V2Bar/main/Design/AppIcon/Previews/v2bar-icon-dark.png",
 		screenshotUrl:
 			"https://raw.githubusercontent.com/ygsgdbd/V2Bar/main/Screenshots/preview-light.png",
 		screenshotDarkUrl:
