@@ -16,6 +16,7 @@ import type { Product } from "#/data/products";
 import type { ProductRelease } from "#/lib/product-release";
 
 import { ProductScreenshot } from "./product-screenshot";
+import { ThemedImage } from "./themed-image";
 
 function formatReleaseDate(publishedAt: string) {
 	return new Intl.DateTimeFormat("zh-CN", {
@@ -44,10 +45,12 @@ export function ProductPage({
 				</Link>
 
 				<div className="product-detail-intro">
-					<img
+					<ThemedImage
 						className="product-detail-icon"
 						src={product.iconUrl}
+						darkSrc={product.iconDarkUrl}
 						alt={`${product.name} 图标`}
+						pictureClassName="themed-icon"
 					/>
 					<p className="product-detail-eyebrow">{product.category}</p>
 					<h1 id="product-title">{product.name}</h1>

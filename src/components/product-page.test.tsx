@@ -44,6 +44,7 @@ const product = {
 	downloadUrl:
 		"https://github.com/ygsgdbd/TypeSwitch/releases/latest/download/TypeSwitch-macOS-universal.zip",
 	iconUrl: "/typeswitch.png",
+	iconDarkUrl: "/typeswitch-dark.png",
 	features: ["按应用创建输入法切换规则"],
 	note: "当前公开版本未签名、未公证。",
 	homebrewCask: "typeswitch",

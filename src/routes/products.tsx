@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
 import { ProductScreenshot } from "#/components/product-screenshot";
+import { ThemedImage } from "#/components/themed-image";
 import {
 	featuredProducts,
 	getProductRoute,
@@ -34,11 +35,13 @@ export function ProductCard({ product }: { product: Product }) {
 				aria-label={`了解 ${product.name}`}
 			>
 				<div className="product-card-copy">
-					<img
+					<ThemedImage
 						className="product-card-icon"
 						src={product.iconUrl}
+						darkSrc={product.iconDarkUrl}
 						alt={`${product.name} 图标`}
 						loading="lazy"
+						pictureClassName="themed-icon"
 					/>
 					<p className="product-card-category">{product.category}</p>
 					<h3>

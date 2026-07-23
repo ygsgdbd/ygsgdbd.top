@@ -33,6 +33,11 @@ describe("ProductCard", () => {
 			expect(link.className).toBe("product-card-hitarea");
 			expect(link.contains(screen.getByText(product.summary))).toBe(true);
 			expect(link.querySelector("a")).toBeNull();
+			expect(
+				link
+					.querySelector("picture.themed-icon source")
+					?.getAttribute("srcset"),
+			).toBe(product.iconDarkUrl);
 
 			link.focus();
 			expect(document.activeElement).toBe(link);

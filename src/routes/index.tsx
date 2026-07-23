@@ -3,6 +3,7 @@ import { ArrowRight, Github } from "lucide-react";
 
 import { ProductShowcase } from "#/components/product-showcase";
 import { Reveal } from "#/components/reveal";
+import { ThemedImage } from "#/components/themed-image";
 import { featuredProducts, getProductRoute } from "#/data/products";
 import { createSeo } from "#/lib/seo";
 
@@ -63,7 +64,14 @@ function Home() {
 								data-position={index + 1}
 								aria-label={`了解 ${product.name}`}
 							>
-								<img src={product.iconUrl} alt="" width="112" height="112" />
+								<ThemedImage
+									src={product.iconUrl}
+									darkSrc={product.iconDarkUrl}
+									alt=""
+									width="112"
+									height="112"
+									pictureClassName="themed-icon"
+								/>
 								<span>{product.name}</span>
 							</Link>
 						) : null;
