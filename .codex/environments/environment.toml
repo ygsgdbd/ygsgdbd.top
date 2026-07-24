@@ -9,4 +9,4 @@ script = ""
 script = '''
 corepack enable pnpm
 pnpm i
-corepack init'''
+codegraph init'''
