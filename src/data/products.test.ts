@@ -12,7 +12,7 @@ const expectedAssets = {
 			"https://raw.githubusercontent.com/ygsgdbd/TypeSwitch/main/Documentation/Screenshots/zh-Hans-light.png",
 		screenshotDarkUrl:
 			"https://raw.githubusercontent.com/ygsgdbd/TypeSwitch/main/Documentation/Screenshots/zh-Hans-dark.png",
-		screenshotWidth: 731,
+		screenshotWidth: 733,
 		screenshotHeight: 520,
 	},
 	listenbar: {
@@ -48,11 +48,11 @@ const expectedReleaseData = {
 	},
 	listenbar: {
 		homebrewCask: "listenbar",
-		fallbackRelease: { version: "v0.4.0", publishedAt: "2026-07-16" },
+		fallbackRelease: { version: "v0.5.0", publishedAt: "2026-07-25" },
 	},
 	v2bar: {
 		homebrewCask: "v2bar",
-		fallbackRelease: { version: "v0.1.1", publishedAt: "2024-12-29" },
+		fallbackRelease: { version: "v0.2.0", publishedAt: "2026-07-27" },
 	},
 } as const;
 
@@ -110,12 +110,15 @@ describe("product catalog", () => {
 		}
 	});
 
-	it("labels the V2Bar main-branch screenshot without a release version", () => {
+	it("describes the current V2Bar release without versioning its screenshot", () => {
 		const v2bar = featuredProducts.find((product) => product.slug === "v2bar");
 
-		expect(v2bar?.platform).toBe("macOS 13+ · Apple Silicon / Intel");
-		expect(v2bar?.summary).not.toContain("通知");
-		expect(v2bar?.features.join(" ")).not.toContain("聚合");
+		expect(v2bar?.platform).toBe("macOS 14+ · Apple Silicon / Intel");
+		expect(v2bar?.summary).toContain("通知");
+		expect(v2bar?.features.join(" ")).toContain("聚合");
+		expect(v2bar?.downloadUrl).toBe(
+			"https://github.com/ygsgdbd/V2Bar/releases/latest/download/V2Bar-macOS-universal.zip",
+		);
 		expect(v2bar?.screenshotAlt).toBe("V2Bar 界面截图");
 		expect(v2bar?.note).toBe(
 			"截图跟随 main 分支开发状态，可能领先于公开 Release。",

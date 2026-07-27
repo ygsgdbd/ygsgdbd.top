@@ -54,7 +54,7 @@ export const featuredProducts: Product[] = [
 			"https://raw.githubusercontent.com/ygsgdbd/TypeSwitch/main/Documentation/Screenshots/zh-Hans-light.png",
 		screenshotDarkUrl:
 			"https://raw.githubusercontent.com/ygsgdbd/TypeSwitch/main/Documentation/Screenshots/zh-Hans-dark.png",
-		screenshotWidth: 731,
+		screenshotWidth: 733,
 		screenshotHeight: 520,
 		screenshotAlt: "TypeSwitch 简体中文界面截图",
 		features: [
@@ -77,8 +77,8 @@ export const featuredProducts: Product[] = [
 		repositoryUrl: "https://github.com/ygsgdbd/ListenBar",
 		homebrewCask: "listenbar",
 		fallbackRelease: {
-			version: "v0.4.0",
-			publishedAt: "2026-07-16",
+			version: "v0.5.0",
+			publishedAt: "2026-07-25",
 		},
 		releaseUrl: "https://github.com/ygsgdbd/ListenBar/releases/latest",
 		downloadUrl:
@@ -104,22 +104,22 @@ export const featuredProducts: Product[] = [
 	{
 		slug: "v2bar",
 		name: "V2Bar",
-		summary: "在 macOS 菜单栏快速查看 V2EX 消息和个人信息。",
+		summary: "在 macOS 菜单栏查看 V2EX 通知、账户信息和常用入口。",
 		detailHeadline: "V2EX 常用信息，留在菜单栏。",
 		description:
-			"V2Bar 是一款面向 V2EX 用户的原生菜单栏工具，用更短的路径查看消息、个人信息并访问常用版块。",
+			"V2Bar 是一款面向 V2EX 用户的原生菜单栏工具，可集中查看账户资料和按主题聚合的最近通知，快速打开相关主题或用户主页，并管理 Token、刷新频率和登录启动。",
 		category: "macOS 工具",
-		platform: "macOS 13+ · Apple Silicon / Intel",
+		platform: "macOS 14+ · Apple Silicon / Intel",
 		status: "持续改进",
 		repositoryUrl: "https://github.com/ygsgdbd/V2Bar",
 		homebrewCask: "v2bar",
 		fallbackRelease: {
-			version: "v0.1.1",
-			publishedAt: "2024-12-29",
+			version: "v0.2.0",
+			publishedAt: "2026-07-27",
 		},
 		releaseUrl: "https://github.com/ygsgdbd/V2Bar/releases/latest",
 		downloadUrl:
-			"https://github.com/ygsgdbd/V2Bar/releases/latest/download/V2Bar.dmg",
+			"https://github.com/ygsgdbd/V2Bar/releases/latest/download/V2Bar-macOS-universal.zip",
 		iconUrl:
 			"https://raw.githubusercontent.com/ygsgdbd/V2Bar/main/Design/AppIcon/Previews/v2bar-icon-default.png",
 		iconDarkUrl:
@@ -133,9 +133,9 @@ export const featuredProducts: Product[] = [
 		screenshotAlt: "V2Bar 界面截图",
 		features: [
 			"原生 SwiftUI 菜单栏体验",
-			"快速查看消息和个人信息",
-			"一键访问 V2EX 常用版块",
-			"支持浅色与深色模式",
+			"按主题聚合回复、收藏与感谢通知",
+			"快速打开相关主题和用户主页",
+			"管理 Token、自动刷新与登录启动",
 		],
 		note: "截图跟随 main 分支开发状态，可能领先于公开 Release。",
 	},
