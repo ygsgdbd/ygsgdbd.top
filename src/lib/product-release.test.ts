@@ -52,9 +52,9 @@ describe("loadProductRelease", () => {
 				cache,
 			}),
 		).resolves.toEqual({
-			version: "v0.4.0",
-			publishedAt: "2026-07-16",
-			url: "https://github.com/ygsgdbd/ListenBar/releases/tag/v0.4.0",
+			version: "v0.5.0",
+			publishedAt: "2026-07-25",
+			url: "https://github.com/ygsgdbd/ListenBar/releases/tag/v0.5.0",
 		});
 		const cachedResponse = cache.put.mock.calls[0]?.[1];
 		expect(cachedResponse?.headers.get("Cache-Control")).toBe(
@@ -69,7 +69,7 @@ describe("loadProductRelease", () => {
 
 		await expect(
 			loadProductRelease("v2bar", { fetch: fetchMock, cache: null }),
-		).resolves.toMatchObject({ version: "v0.1.1", publishedAt: "2024-12-29" });
+		).resolves.toMatchObject({ version: "v0.2.0", publishedAt: "2026-07-27" });
 	});
 
 	it("falls back when GitHub returns an invalid release payload", async () => {
